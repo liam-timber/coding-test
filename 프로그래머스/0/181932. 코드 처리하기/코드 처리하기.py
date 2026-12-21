@@ -1,11 +1,22 @@
 def solution(code):
     mode = 0
-    ret = []
-
-    for idx, ch in enumerate(code):
-        if ch == "1":
-            mode = 1 - mode  # 0 <-> 1 전환
-        elif idx % 2 == mode:  # mode가 0이면 짝수(0), mode가 1이면 홀수(1)
-            ret.append(ch)
-
-    return "".join(ret) if ret else "EMPTY"
+    ret = ""
+    for i in range(len(code)):
+        if mode == 0:
+            if code[i] != "1" and i % 2 == 0:
+                ret += code[i]
+            elif code[i] != "1" and i % 2 != 0:
+                continue
+            else:
+                mode = 1
+        elif mode == 1:
+            if code[i] != "1" and i % 2 == 1:
+                ret += code[i]
+            elif code[i] != "1" and i % 2 != 1:
+                continue
+            else:
+                mode = 0
+    if ret == "":
+        return "EMPTY"
+    else:
+        return ret
