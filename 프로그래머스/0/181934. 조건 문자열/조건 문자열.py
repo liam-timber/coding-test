@@ -1,8 +1,12 @@
+
 def solution(ineq, eq, n, m):
-    conditions = {
-        (">", "="): n >= m,
-        ("<", "="): n <= m,
-        (">", "!"): n > m,
-        ("<", "!"): n < m,
-    }
-    return int(conditions[(ineq, eq)])
+	comp = ineq + eq
+	if comp == ">=" :
+		result = n >= m
+	elif comp == "<=":
+		result = n <= m
+	elif comp == ">!":
+		result = n > m
+	else :
+		result = n < m
+	return int(result)
